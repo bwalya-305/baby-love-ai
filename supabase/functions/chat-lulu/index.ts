@@ -42,7 +42,32 @@ Deno.serve(async (req) => {
       });
     }
 
-    const { messages }: { messages: UIMessage[] } = await req.json();
+    const body = await req.json().catch(() => null);
+    const raw = Array.isArray(body?.messages) ? body.messages : null;
+    if (!raw || raw.length === 0 || raw.length > 50) {
+      return new Response(JSON.stringify({ error: "Invalid request" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    // Only accept user/assistant text content; system instructions are server-owned.
+    const messages: UIMessage[] = raw
+      .filter((m: any) => m && (m.role === "user" || m.role === "assistant"))
+      .map((m: any, i: number) => {
+        const text = (Array.isArray(m.parts) ? m.parts : [])
+          .filter((p: any) => p?.type === "text" && typeof p.text === "string")
+          .map((p: any) => p.text)
+          .join("\n")
+          .slice(0, 4000);
+        return { id: String(m.id ?? i).slice(0, 100), role: m.role, parts: [{ type: "text", text }] } as UIMessage;
+      })
+      .filter((m: UIMessage) => (m.parts[0] as any).text.length > 0);
+    if (messages.length === 0) {
+      return new Response(JSON.stringify({ error: "Invalid request" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const gateway = createOpenAICompatible({
       name: "lovable",
