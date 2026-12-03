@@ -64,6 +64,13 @@ export default function Index() {
                 Sign in to build your shortlist and sync with your partner
               </p>
               <AuthForm />
+              <Button
+                variant="outline"
+                className="w-full max-w-sm gap-2"
+                onClick={() => navigate(hasCompletedOnboarding ? "/discover" : "/onboarding")}
+              >
+                <Compass className="h-4 w-4" /> Browse names first
+              </Button>
             </div>
           ) : (
             <div className="space-y-8">

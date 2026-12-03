@@ -36,7 +36,7 @@ export default function Shortlist() {
           <h1 className="font-serif text-xl font-bold text-foreground">
             My <span className="text-primary">Shortlist</span>
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">{shortlistedNames.length} names saved</p>
+          <p className="mt-1 text-sm text-muted-foreground">{shortlistedNames.length} {shortlistedNames.length === 1 ? "name" : "names"} saved</p>
         </div>
       </div>
 

@@ -2,7 +2,7 @@ import React from "react";
 import { BabyName } from "@/data/names";
 import { useShortlist } from "@/contexts/ShortlistContext";
 import { Heart, ThumbsUp, ThumbsDown } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 
 interface NameCardProps {
@@ -12,7 +12,6 @@ interface NameCardProps {
 
 export default function NameCard({ name, index = 0 }: NameCardProps) {
   const { isShortlisted, addToShortlist, removeFromShortlist, feedback, setFeedback, clearFeedback } = useShortlist();
-  const navigate = useNavigate();
   const shortlisted = isShortlisted(name.id);
   const fb = feedback[name.id];
 
@@ -22,12 +21,13 @@ export default function NameCard({ name, index = 0 }: NameCardProps) {
       style={{ animationDelay: `${index * 60}ms`, animationFillMode: "backwards" }}
     >
       <div className="flex items-start justify-between">
-        <div className="cursor-pointer flex-1" onClick={() => navigate(`/name/${name.id}`)}>
+        <Link to={`/name/${name.id}`} className="flex-1">
           <h3 className="font-serif text-2xl font-semibold text-foreground">{name.name}</h3>
           <p className="mt-0.5 text-sm text-muted-foreground">{name.pronunciation}</p>
-        </div>
+        </Link>
         <button
           onClick={() => (shortlisted ? removeFromShortlist(name.id) : addToShortlist(name.id))}
+          aria-label={shortlisted ? `Remove ${name.name} from shortlist` : `Add ${name.name} to shortlist`}
           className="ml-2 rounded-full p-2 transition-colors hover:bg-secondary"
         >
           <Heart
