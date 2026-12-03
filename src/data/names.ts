@@ -569,7 +569,7 @@ export const names: BabyName[] = [
 
   // ===== XHOSA (South Africa) =====
   { id: "344", name: "Lwazi", gender: "boy", origin: "Xhosa", meaning: "Knowledge", pronunciation: "LWAH-zee", culturalContext: "A Xhosa name expressing the parents' wish for the child's wisdom.", themes: ["Wisdom", "Light"], syllables: 2, startingLetter: "L" },
-  { id: "345", name: "Nomvula", gender: "girl", origin: "Xhosa", meaning: "Mother of rain", pronunciation: "nohm-VOO-lah", culturalContext: "A Xhosa/Zulu name given to a girl born during the rains, symbolizing blessing.", themes: ["Water", "Grace"], syllables: 3, startingLetter: "N" },
+  { id: "345", name: "Zintle", gender: "girl", origin: "Xhosa", meaning: "Beautiful ones", pronunciation: "ZEEN-tleh", culturalContext: "A popular Xhosa girl's name celebrating beauty and the joy a daughter brings.", themes: ["Beauty", "Joy"], syllables: 2, startingLetter: "Z" },
   { id: "346", name: "Sipho", gender: "boy", origin: "Xhosa", meaning: "Gift", pronunciation: "SEE-poh", culturalContext: "A widely used Xhosa/Zulu name celebrating the child as a divine gift.", themes: ["Faith", "Grace"], syllables: 2, startingLetter: "S" },
   { id: "347", name: "Thembeka", gender: "girl", origin: "Xhosa", meaning: "Trustworthy, faithful", pronunciation: "tehm-BEH-kah", culturalContext: "A Xhosa virtue name conveying dependability and integrity.", themes: ["Faith", "Wisdom"], syllables: 3, startingLetter: "T" },
 
@@ -598,9 +598,18 @@ export const names: BabyName[] = [
   { id: "363", name: "Kato", gender: "boy", origin: "Luganda", meaning: "Younger of twins", pronunciation: "KAH-toh", culturalContext: "Baganda name automatically given to the second-born male twin.", themes: ["Joy", "Hope"], syllables: 2, startingLetter: "K" },
 
   // ===== AMHARIC (Ethiopia) =====
-  { id: "364", name: "Selam", gender: "neutral", origin: "Amharic", meaning: "Peace", pronunciation: "SEH-lahm", culturalContext: "An Amharic greeting and name, embodying the wish for peace.", themes: ["Peace", "Hope"], syllables: 2, startingLetter: "S" },
   { id: "365", name: "Bekele", gender: "boy", origin: "Amharic", meaning: "He has grown / sprouted", pronunciation: "beh-KEH-leh", culturalContext: "A common Ethiopian name; borne by Olympic legend Kenenisa Bekele.", themes: ["Hope", "Strength"], syllables: 3, startingLetter: "B" },
   { id: "366", name: "Hiwot", gender: "girl", origin: "Amharic", meaning: "Life", pronunciation: "HEE-wot", culturalContext: "An Amharic name celebrating the gift of life itself.", themes: ["Hope", "Grace"], syllables: 2, startingLetter: "H" },
-  { id: "367", name: "Dawit", gender: "boy", origin: "Amharic", meaning: "Beloved", pronunciation: "DAH-weet", culturalContext: "Ethiopian form of David, honoring the biblical king and the Solomonic dynasty.", themes: ["Love", "Royalty"], syllables: 2, startingLetter: "D" },
 
+  // ===== Coverage additions =====
+  { id: "368", name: "Chimwemwe", gender: "girl", origin: "Tumbuka", meaning: "Joy, happiness", pronunciation: "chee-MWEH-mweh", culturalContext: "Shared by Tumbuka and Chewa speakers in Eastern Zambia and Malawi, celebrating the joy of a birth.", themes: ["Joy", "Hope"], syllables: 3, startingLetter: "C" },
+  { id: "369", name: "Chisomo", gender: "girl", origin: "Tumbuka", meaning: "Grace", pronunciation: "chee-SOH-moh", culturalContext: "A name used across Eastern Zambia and Malawi expressing gratitude for God's grace.", themes: ["Grace", "Faith"], syllables: 3, startingLetter: "C" },
+  { id: "370", name: "Chikondi", gender: "neutral", origin: "Tumbuka", meaning: "Love", pronunciation: "chee-KOHN-dee", culturalContext: "Given to boys and girls in Eastern Zambia and Malawi; the child is seen as a sign of love.", themes: ["Love"], syllables: 3, startingLetter: "C" },
+  { id: "371", name: "Tinashe", gender: "boy", origin: "Shona", meaning: "God is with us", pronunciation: "tee-NAH-sheh", culturalContext: "One of Zimbabwe's most popular names, expressing faith in God's presence.", themes: ["Faith", "Hope"], syllables: 3, startingLetter: "T" },
+  { id: "372", name: "Tafadzwa", gender: "boy", origin: "Shona", meaning: "We are pleased", pronunciation: "tah-FAH-dzwah", culturalContext: "A Shona name that tells of the family's delight at the child's arrival.", themes: ["Joy"], syllables: 3, startingLetter: "T" },
+  { id: "373", name: "Kudakwashe", gender: "boy", origin: "Shona", meaning: "God's will", pronunciation: "koo-dah-KWAH-sheh", culturalContext: "A Shona faith name, often shortened to Kuda.", themes: ["Faith"], syllables: 4, startingLetter: "K" },
+  { id: "374", name: "Sana", gender: "girl", origin: "Urdu", meaning: "Radiance, brilliance", pronunciation: "SAH-nah", culturalContext: "A widely loved name in Pakistan and India, rooted in Arabic and used in Urdu poetry.", themes: ["Light", "Beauty"], syllables: 2, startingLetter: "S" },
+  { id: "375", name: "Faraz", gender: "boy", origin: "Urdu", meaning: "Height, elevation", pronunciation: "fah-RAHZ", culturalContext: "A Persian-derived Urdu name, made famous by the poet Ahmad Faraz.", themes: ["Strength", "Literary"], syllables: 2, startingLetter: "F" },
+  { id: "376", name: "Takoda", gender: "boy", origin: "Native American", meaning: "Friend to everyone", pronunciation: "tah-KOH-dah", culturalContext: "A Lakota (Sioux) name expressing kinship and goodwill toward all.", themes: ["Love", "Peace"], syllables: 3, startingLetter: "T" },
+  { id: "377", name: "Mamadou", gender: "boy", origin: "Wolof", meaning: "Praised one", pronunciation: "MAH-mah-doo", culturalContext: "The Wolof form of Muhammad, one of the most common names in Senegal and the Gambia.", themes: ["Faith"], syllables: 3, startingLetter: "M" },
 ];
