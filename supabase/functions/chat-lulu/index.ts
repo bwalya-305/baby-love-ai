@@ -50,16 +50,18 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    // Only accept user/assistant text content; system instructions are server-owned.
+    // Only accept user text content. Assistant turns are never trusted from the client
+    // (they could be forged to steer the model); system instructions are server-owned.
     const messages: UIMessage[] = raw
-      .filter((m: any) => m && (m.role === "user" || m.role === "assistant"))
+      .filter((m: any) => m && m.role === "user")
+      .slice(-20)
       .map((m: any, i: number) => {
         const text = (Array.isArray(m.parts) ? m.parts : [])
           .filter((p: any) => p?.type === "text" && typeof p.text === "string")
           .map((p: any) => p.text)
           .join("\n")
           .slice(0, 4000);
-        return { id: String(m.id ?? i).slice(0, 100), role: m.role, parts: [{ type: "text", text }] } as UIMessage;
+        return { id: String(m.id ?? i).slice(0, 100), role: "user", parts: [{ type: "text", text }] } as UIMessage;
       })
       .filter((m: UIMessage) => (m.parts[0] as any).text.length > 0);
     if (messages.length === 0) {
