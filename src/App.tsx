@@ -16,10 +16,12 @@ import PreDeployCheck from "./pages/PreDeployCheck.tsx";
 import ResetPassword from "./pages/ResetPassword.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import ChatbotWidget from "./components/ChatbotWidget.tsx";
+import SplashScreen from "./components/SplashScreen";
 
 const queryClient = new QueryClient();
 
 const App = () => (
+  <SplashScreen>
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <PreferencesProvider>
@@ -45,6 +47,7 @@ const App = () => (
       </PreferencesProvider>
     </TooltipProvider>
   </QueryClientProvider>
+  </SplashScreen>
 );
 
 export default App;
