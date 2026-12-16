@@ -13,8 +13,8 @@ describe("launch lifecycle", () => {
       <Route path="/name/42" element={<button onClick={open}>Save name</button>} />
     </Routes></MemoryRouter></SplashScreen>);
     expect(screen.queryByRole("button", { name: "Save name" })).toBeNull();
-    act(() => { vi.advanceTimersByTime(1600); });
-    act(() => { vi.advanceTimersByTime(320); });
+    act(() => { vi.advanceTimersByTime(3200); });
+    act(() => { vi.advanceTimersByTime(400); });
     fireEvent.click(screen.getByRole("button", { name: "Save name" }));
     expect(open).toHaveBeenCalledTimes(1);
   });

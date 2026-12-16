@@ -8,14 +8,14 @@ export default function SplashScreen({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (phase !== "welcome") return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => setPhase("leaving"), reducedMotion ? 400 : 1600);
+    const timer = window.setTimeout(() => setPhase("leaving"), reducedMotion ? 400 : 3200);
     return () => window.clearTimeout(timer);
   }, [phase]);
 
   useEffect(() => {
     if (phase !== "leaving") return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => setPhase("ready"), reducedMotion ? 0 : 320);
+    const timer = window.setTimeout(() => setPhase("ready"), reducedMotion ? 0 : 400);
     return () => window.clearTimeout(timer);
   }, [phase]);
 

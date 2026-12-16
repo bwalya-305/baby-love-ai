@@ -108,7 +108,7 @@
 }
 
 .launch-screen {
-  transition: opacity 320ms ease;
+  transition: opacity 400ms ease;
 }
 
 .launch-screen-leaving {
