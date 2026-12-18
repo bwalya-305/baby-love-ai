@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, Heart, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function SplashScreen({ children }: { children: ReactNode }) {
@@ -30,10 +30,14 @@ export default function SplashScreen({ children }: { children: ReactNode }) {
           className={`launch-screen fixed inset-0 z-[100] flex min-h-dvh flex-col items-center justify-center bg-background px-6 text-center ${phase === "leaving" ? "launch-screen-leaving" : ""}`}
         >
           <div className="launch-brand flex w-full max-w-sm flex-col items-center">
-            <div className="relative mb-8 flex h-20 w-20 items-center justify-center text-primary" aria-hidden="true">
-              <Heart className="h-16 w-16" strokeWidth={1.2} />
-              <Sparkles className="absolute -right-1 -top-1 h-7 w-7 bg-background" strokeWidth={1.4} />
-            </div>
+            <img
+              src="/icons/brand-mark.png?v=celestial-b"
+              alt="BabyName AI golden B logo"
+              width={144}
+              height={144}
+              className="mb-8 h-36 w-36 rounded-[20%] object-contain"
+              loading="eager"
+            />
             <p className="mb-4 text-xs font-medium uppercase tracking-normal text-muted-foreground">A name. A story. A beginning.</p>
             <h1 className="font-serif text-4xl font-semibold leading-tight text-foreground sm:text-5xl">
               Baby<span className="text-primary">Name</span> <span className="italic">AI</span>
